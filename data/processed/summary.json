@@ -1,0 +1,69 @@
+{
+  "username": "uchihamadara_169",
+  "generated_at": "2026-12-18T13:42:04.787126+00:00",
+  "time_classes": [
+    "blitz",
+    "bullet",
+    "rapid"
+  ],
+  "games": {
+    "train": 2890,
+    "val": 152,
+    "heldout": 25
+  },
+  "positions": {
+    "train": 83507,
+    "val": 4172,
+    "heldout": 809
+  },
+  "profiles": {
+    "rapid": {
+      "rating": 355,
+      "games": 21,
+      "positions": 555
+    },
+    "bullet": {
+      "rating": 981,
+      "games": 3001,
+      "positions": 86416
+    },
+    "blitz": {
+      "rating": 650,
+      "games": 20,
+      "positions": 708
+    }
+  },
+  "holdout_range": [
+    1793299180,
+    1796549730
+  ],
+  "min_clock": 0.0,
+  "seed": 42,
+  "heldout_urls": [
+    "https://www.chess.com/game/live/186174863350",
+    "https://www.chess.com/game/live/186174993204",
+    "https://www.chess.com/game/live/186175208300",
+    "https://www.chess.com/game/live/186175285316",
+    "https://www.chess.com/game/live/186175402954",
+    "https://www.chess.com/game/live/186271463934",
+    "https://www.chess.com/game/live/187185250636",
+    "https://www.chess.com/game/live/187222588974",
+    "https://www.chess.com/game/live/187222681090",
+    "https://www.chess.com/game/live/187222753778",
+    "https://www.chess.com/game/live/187222854604",
+    "https://www.chess.com/game/live/187222955744",
+    "https://www.chess.com/game/live/187349840612",
+    "https://www.chess.com/game/live/187349946466",
+    "https://www.chess.com/game/live/187350078336",
+    "https://www.chess.com/game/live/187350201662",
+    "https://www.chess.com/game/live/187350360154",
+    "https://www.chess.com/game/live/188804256172",
+    "https://www.chess.com/game/live/188804468532",
+    "https://www.chess.com/game/live/188858431786",
+    "https://www.chess.com/game/live/188858536564",
+    "https://www.chess.com/game/live/188858646606",
+    "https://www.chess.com/game/live/188858783620",
+    "https://www.chess.com/game/live/188858920420",
+    "https://www.chess.com/game/live/188859002600"
+  ]
+}

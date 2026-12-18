@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #0b0a0d;
+  --color-ink-900: #111014;
+  --color-ink-800: #19171e;
+  --color-ink-700: #24212b;
+  --color-ink-600: #342f3e;
+  --color-crimson-400: #f0666a;
+  --color-crimson-500: #e0393e;
+  --color-crimson-600: #b52429;
+  --color-parch-100: #f4eee3;
+  --color-parch-300: #d3c7b2;
+  --color-parch-500: #9d917d;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(224, 57, 62, 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(120, 60, 160, 0.1), transparent 55%),
+    #0b0a0d;
+  color: #f4eee3;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(224, 57, 62, 0.45);
+}
+
+input[type="range"] {
+  accent-color: #e0393e;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.think-dot {
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+.think-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.think-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #342f3e;
+  border-radius: 99px;
+}

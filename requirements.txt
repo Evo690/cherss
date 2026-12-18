@@ -1,0 +1,16 @@
+# Pipeline dependencies (scripts/*.py).  PyTorch is preinstalled on Colab.
+# Maia-2 itself is installed WITHOUT its pinned deps so it keeps your torch:
+#     pip install maia2 --no-deps --ignore-requires-python
+torch>=2.2
+numpy
+pandas
+chess>=1.10
+einops
+gdown
+pyzstd
+pyyaml
+requests
+tqdm
+onnx
+onnxruntime
+onnxscript

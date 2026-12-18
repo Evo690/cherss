@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "username": "uchihamadara_169",
+    "base": "blitz",
+    "elo_shift": 250,
+    "profiles": {
+      "rapid": {
+        "rating": 355,
+        "games": 21,
+        "positions": 555
+      },
+      "bullet": {
+        "rating": 981,
+        "games": 3001,
+        "positions": 86416
+      },
+      "blitz": {
+        "rating": 650,
+        "games": 20,
+        "positions": 708
+      }
+    },
+    "time_classes": [
+      "blitz",
+      "bullet",
+      "rapid"
+    ],
+    "train_positions": 30000,
+    "params": 23297486,
+    "best_epoch": 1,
+    "val_base": {
+      "n": 1500,
+      "top1": 0.35,
+      "top3": 0.6186666666666667,
+      "top5": 0.7353333333333333,
+      "nll": 2.2494864463806152,
+      "perplexity": 9.482865333557129
+    },
+    "val_finetuned": {
+      "n": 1500,
+      "top1": 0.416,
+      "top3": 0.6993333333333334,
+      "top5": 0.8053333333333333,
+      "nll": 1.8863688707351685,
+      "perplexity": 6.595376014709473
+    },
+    "train_seconds": 1049.8,
+    "device": "cpu",
+    "args": {
+      "data": "data/processed",
+      "out": "checkpoints",
+      "base": "blitz",
+      "base_checkpoint": null,
+      "models_dir": "models",
+      "device": "cpu",
+      "epochs": 2,
+      "batch_size": 64,
+      "lr": 5e-05,
+      "head_lr_mult": 3.0,
+      "wd": 0.0001,
+      "freeze": "trunk",
+      "label_smoothing": 0.0,
+      "value_coef": 0.1,
+      "elo_shift": 250,
+      "patience": 2,
+      "max_train": 30000,
+      "max_val": 1500,
+      "no_amp": false,
+      "seed": 42
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "n": 1500,
+      "top1": 0.35,
+      "top3": 0.6186666666666667,
+      "top5": 0.7353333333333333,
+      "nll": 2.2494864463806152,
+      "perplexity": 9.482865333557129
+    },
+    {
+      "epoch": 1,
+      "train_loss": 1.7511266887187957,
+      "n": 1500,
+      "top1": 0.416,
+      "top3": 0.6993333333333334,
+      "top5": 0.8053333333333333,
+      "nll": 1.8863688707351685,
+      "perplexity": 6.595376014709473
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.5445013999938966,
+      "n": 1500,
+      "top1": 0.4146666666666667,
+      "top3": 0.6926666666666667,
+      "top5": 0.806,
+      "nll": 1.8979475498199463,
+      "perplexity": 6.672185897827148
+    }
+  ]
+}

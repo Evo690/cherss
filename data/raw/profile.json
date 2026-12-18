@@ -1,0 +1,47 @@
+{
+  "username": "uchihamadara_169",
+  "url": "https://www.chess.com/member/Uchihamadara_169",
+  "country": "https://api.chess.com/pub/country/IN",
+  "joined": 1715701203,
+  "ratings": {
+    "bullet": {
+      "rating": 977,
+      "best": 1046,
+      "record": {
+        "win": 1503,
+        "loss": 1439,
+        "draw": 67
+      }
+    },
+    "blitz": {
+      "rating": 687,
+      "best": 687,
+      "record": {
+        "win": 13,
+        "loss": 6,
+        "draw": 2
+      }
+    },
+    "rapid": {
+      "rating": 355,
+      "best": 637,
+      "record": {
+        "win": 5,
+        "loss": 15,
+        "draw": 1
+      }
+    },
+    "daily": {
+      "rating": 920,
+      "best": 988,
+      "record": {
+        "win": 23,
+        "loss": 28,
+        "draw": 2,
+        "time_per_move": 39616,
+        "timeout_percent": 0
+      }
+    }
+  },
+  "fetched_at": "2026-12-18T13:40:55.716854+00:00"
+}

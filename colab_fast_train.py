@@ -15,6 +15,9 @@ Usage (Colab cell or CLI) — all the knobs a user actually wants:
     !python colab_fast_train.py --username uchihamadara_169 \
         --max-games 500 --time-classes bullet \
         --preset balanced --color both
+    # SIMPLEST / FASTEST FULL-MAIA RUN (no frozen weights at all):
+    !python colab_fast_train.py --username uchihamadara_169 --preset fastfull
+    # …or just open notebooks/colab_full_maia_speed.ipynb and Run All.
     # outputs: output/<user>_clone/best.pt          (PyTorch clone)
     #          output/<user>_clone/{model.onnx,meta.json}  (browser-ready)
     #          output/<user>_clone/benchmark.{json,md}     (small benchmark)
@@ -89,12 +92,16 @@ _CLK_RE = re.compile(r"\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]")
 # Presets / config resolution (pure stdlib — unit-testable without torch)
 # --------------------------------------------------------------------------- #
 PRESETS = {
-    #            epochs freeze   lr      patience max-val
+    #            epochs freeze   lr      patience max-val   compile
     "quick":    dict(epochs=2, freeze="trunk", lr=5e-5, patience=2, max_val=2000),
+    # fastfull = the SIMPLE FAST FULL-MAIA recipe: every one of the ~23M
+    # weights trains (freeze=none, nothing weakened/frozen), 3 epochs with
+    # cosine decay + early stopping, torch.compile on (auto-fallback).
+    "fastfull": dict(epochs=3, freeze="none",  lr=3e-5, patience=2, max_val=4096, compile=True),
     "balanced": dict(epochs=4, freeze="none",  lr=3e-5, patience=2, max_val=4096),
     "full":     dict(epochs=6, freeze="none",  lr=3e-5, patience=3, max_val=8192),
 }
-PRESET_MAX_GAMES = {"quick": 300, "balanced": 1000, "full": 0}  # 0 = all games
+PRESET_MAX_GAMES = {"quick": 300, "fastfull": 1500, "balanced": 1000, "full": 0}  # 0 = all games
 
 
 def parse_time_classes(text: str) -> list[str]:
@@ -160,7 +167,8 @@ def resolve_config(args: argparse.Namespace) -> dict:
         "wd": float(args.wd),
         "elo_shift": int(args.elo_shift),
         "device": args.device,
-        "compile": bool(args.compile),
+        "compile": (args.compile if getattr(args, "compile", None) is not None
+                    else bool(preset.get("compile", False))),
         "seed": int(args.seed),
         "resume": bool(args.resume),
         "save_last": bool(args.save_last),
@@ -224,7 +232,9 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--max-ply", type=int, default=0, help="only learn from plies < N (0 = all; e.g. 40 = opening/middlegame specialist)")
     g = ap.add_argument_group("training")
     g.add_argument("--preset", choices=sorted(PRESETS), default="balanced",
-                   help="quick = frozen trunk, 2 epochs (fastest smoke-test); balanced = full fine-tune 4 epochs; full = 6 epochs, all games")
+                   help="fastfull = SIMPLE FAST FULL Maia: all weights train (freeze none), 3 epochs, compile on; "
+                        "quick = frozen trunk, 2 epochs (fastest smoke-test); balanced = full fine-tune 4 epochs; "
+                        "full = 6 epochs, all games")
     g.add_argument("--base", choices=["blitz", "rapid"], default="blitz", help="pretrained Maia-2 to start from")
     g.add_argument("--base-checkpoint", default="", help="local maia2 .pt (if the weights download is rate-limited)")
     g.add_argument("--epochs", type=int, default=None, help="override preset")
@@ -242,7 +252,8 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--elo-shift", type=int, default=250,
                    help="added to chess.com ratings before Elo bucketing (Maia-2 was trained on Lichess ratings)")
     g.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto", help="auto = CUDA if present else CPU")
-    g.add_argument("--compile", action="store_true", help="torch.compile the model (can speed up a long run; off by default, auto-falls back on error)")
+    g.add_argument("--compile", action=argparse.BooleanOptionalAction, default=None,
+                   help="torch.compile the model (on by default for --preset fastfull; auto-falls back on error; use --no-compile to disable)")
     g.add_argument("--seed", type=int, default=42)
     g.add_argument("--resume", action="store_true", help="resume from <out-dir>/last.pt (after a Colab disconnect)")
     g.add_argument("--save-last", action=argparse.BooleanOptionalAction, default=True, help="save last.pt every epoch")

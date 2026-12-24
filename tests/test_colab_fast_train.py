@@ -49,6 +49,13 @@ class ConfigTests(unittest.TestCase):
                          (7, ["blitz", "rapid"], "black", 9, 128))
         self.assertEqual(c["out_dir"], "output/foo_clone")
 
+    def test_fastfull_is_full_weight_fast_recipe(self):
+        c = self.cfg(["--username", "Foo", "--preset", "fastfull"])
+        self.assertEqual((c["freeze"], c["epochs"], c["max_games"], c["compile"]),
+                         ("none", 3, 1500, True))  # full Maia-2: nothing frozen/weakened
+        c = self.cfg(["--username", "Foo", "--preset", "fastfull", "--no-compile"])
+        self.assertFalse(c["compile"])
+
     def test_bad_inputs_fail_cleanly(self):
         for argv in (["--username", "x", "--time-classes", "hyperbullet"],
                      ["--username", "x", "--since", "2024-13-01"],
@@ -196,6 +203,22 @@ class FakeModelEndToEndTests(DepsMixin, unittest.TestCase):
                 self.assertTrue(meta["selftest"])
         finally:
             cf.load_base, cf.build_maia2 = orig_load, orig_build
+
+
+class FullNotebookTests(unittest.TestCase):
+    """notebooks/colab_full_maia_speed.ipynb: standalone, simple, full-Maia."""
+
+    def test_full_notebook_is_self_contained_and_unfrozen(self):
+        path = ROOT / "notebooks" / "colab_full_maia_speed.ipynb"
+        nb = json.loads(path.read_text())
+        joined = "\n".join("".join(c["source"]) for c in nb["cells"])
+        for token in ('"fastfull"', '"--freeze", "none"', "def train_clone",
+                      "def build_benchmark", "def export_onnx", "USERNAME"):
+            self.assertIn(token, joined)
+        self.assertNotIn('if __name__ == "__main__":', joined)  # runner cell calls main()
+        for c in nb["cells"]:  # every code cell must at least compile
+            if c["cell_type"] == "code":
+                compile("".join(c["source"]), "colab_full_maia_speed.ipynb", "exec")
 
 
 if __name__ == "__main__":

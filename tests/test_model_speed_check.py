@@ -1,4 +1,4 @@
-"""Tests for public/model-speed-check.html and docs/MODEL_USAGE.md.
+"""Tests for model-speed-check.html (repo top directory) and docs/MODEL_USAGE.md.
 
 Run:  python -m unittest tests.test_model_speed_check -v
 Stdlib only — no browser or model file needed. (The page's FEN encoder is
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "public" / "model-speed-check.html"
+HTML = ROOT / "model-speed-check.html"
 DOCS = ROOT / "docs" / "MODEL_USAGE.md"
 
 
@@ -34,7 +34,7 @@ class SpeedCheckHtmlTests(unittest.TestCase):
 
     def test_ort_pinned_and_local_first(self):
         self.assertIn('const ORT_VERSION = "1.31.1"', self.html)
-        self.assertIn('"./ort/"', self.html)  # served-next-to-ort first, CDN fallback
+        self.assertIn('"./public/ort/"', self.html)  # repo-root layout first, then ./ort/, CDN fallback
 
     def test_embedded_fallback_vocabulary_matches_meta(self):
         m = re.search(r"const DEFAULT_MOVES = (\[.*?\]);", self.html, re.S)

@@ -65,7 +65,7 @@ notebooks/colab_fast_clone.ipynb  launcher notebook for colab_fast_train.py (for
 notebooks/train_colab.ipynb    one-click Colab workflow for all of the above (multi-step pipeline, TPU)
 src/                           React + Tailwind web app (Play / Evaluate / Train tabs)
 public/model/                  model.onnx + meta.json   (produced by export_onnx.py)
-public/model-speed-check.html  single-file page: choose a model.onnx and benchmark how fast your PC runs it in the browser
+model-speed-check.html         single-file page (repo top directory): choose a model.onnx and benchmark how fast your PC runs it in the browser
 docs/MODEL_USAGE.md            how to use the trained model (website / Python / any ONNX runtime)
 public/data/                   heldout.json (games for the Evaluate tab), eval_report.json
 public/ort, public/engine      onnxruntime-web wasm and Stockfish 19 lite wasm
@@ -134,7 +134,8 @@ See **[docs/MODEL_USAGE.md](docs/MODEL_USAGE.md)** for all paths: dropping `mode
 `public/model/` for this site (or loading them from disk in the UI), loading `best.pt` in Python,
 and calling the ONNX graph from any runtime (inputs/outputs, Elo buckets, temperature sampling).
 To check how fast a given PC/browser runs a clone **before** deploying it, open
-**`model-speed-check.html`** (deployed next to the site; or download the single file), choose your
+**`model-speed-check.html`** (top directory of this repo — download/open the single file; copy it into
+`public/` if you also want it deployed on the website), choose your
 `model.onnx`, and run the speed test — batch-1 latency, batch-8/32 throughput, WASM threads, self-test.
 
 ## Publish the web app

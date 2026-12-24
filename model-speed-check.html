@@ -59,12 +59,12 @@
     <div id="bundledBox" class="hidden">
       <div class="row">
         <div><label for="bundledModel">Model URL (relative to this page)</label>
-          <input id="bundledModel" type="text" value="model/model.onnx"></div>
+          <input id="bundledModel" type="text" value="public/model/model.onnx"></div>
         <div><label for="bundledMeta">Meta URL</label>
-          <input id="bundledMeta" type="text" value="model/meta.json"></div>
+          <input id="bundledMeta" type="text" value="public/model/meta.json"></div>
       </div>
-      <p class="hint">Defaults match this repo/site layout (<code>public/model/…</code>). If you opened this single
-      HTML file from somewhere else, “My own files” is the reliable choice.</p>
+      <p class="hint">Defaults match this repo layout (<code>public/model/…</code> from the repo top directory).
+      If you downloaded this single HTML file to somewhere else, “My own files” is the reliable choice.</p>
     </div>
 
     <div class="row">
@@ -183,7 +183,7 @@ const catForRating = rating => eloCategory(Number(rating || 1000) + (state.meta?
 // ---------- ONNX Runtime ----------
 async function loadOrt() {
   if (state.ort) return state.ort;
-  const bases = ["./ort/", `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`];
+  const bases = ["./public/ort/", "./ort/", `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`];
   let lastErr = null;
   for (const base of bases) {
     try {
@@ -198,7 +198,7 @@ async function loadOrt() {
       return ort;
     } catch (e) { lastErr = e; }
   }
-  throw new Error(`could not load ONNX Runtime Web (local ./ort/ and CDN both failed: ${lastErr}). This checker needs internet once, or serve it next to an ort/ folder.`);
+  throw new Error(`could not load ONNX Runtime Web (local ./ort/ and CDN both failed: ${lastErr}). This checker needs internet once, or serve it from the repo root / next to an ort/ folder.`);
 }
 
 function normalizeMeta(raw) {

@@ -37,9 +37,10 @@ The Colab artifact zip (`clone_artifacts.zip`) contains:
 
 ## 2. Check how fast your PC runs it (single HTML file)
 
-[`public/model-speed-check.html`](../public/model-speed-check.html) is one
-self-contained page (deployed next to the site as `model-speed-check.html`, or
-download the single file and open it).
+[`model-speed-check.html`](../model-speed-check.html) — in the **top directory
+of the repo** — is one self-contained page: download/open that single file
+(or serve the repo root over http). To also publish it on the website, copy
+it into `public/` (Vite then serves it at `model-speed-check.html`).
 
 1. Open it, choose **"Your files"**, and pick your trained `model.onnx`
    (and its `meta.json`, recommended — it carries the move vocabulary,

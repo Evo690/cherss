@@ -72,6 +72,9 @@ git add public && git commit -m "trained model" && git push`}</Code>
           <a href={url.replace("train_colab.ipynb", "colab_full_maia_speed.ipynb")} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-lg border border-parch-500/40 px-4 py-2 text-sm font-semibold text-parch-100 transition hover:border-crimson-500 hover:text-crimson-400">
             ⚡ Or the simple full-Maia speed notebook (set username, Run All)
           </a>
+          <a href={`${import.meta.env.BASE_URL}model-speed-check.html`} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-lg border border-parch-500/40 px-4 py-2 text-sm font-semibold text-parch-100 transition hover:border-crimson-500 hover:text-crimson-400">
+            ⏱️ Check how fast your PC runs the model in the browser
+          </a>
           <div className="mt-1 text-xs text-parch-500">{slug.includes("YOUR_") ? "Replace YOUR_GITHUB_USER/YOUR_REPO after you push this repo." : `repo: ${slug}`}</div>
           <table className="mt-4 w-full text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wider text-parch-500">

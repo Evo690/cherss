@@ -51,7 +51,9 @@ Take-aways: the clone's error profile is close to the player's, and closer than 
 ## Repository layout
 
 ```
-scripts/                       Python pipeline (runs anywhere; auto-uses GPU / TPU / CPU)
+scripts/                       Python pipelines
+  maia2_clone.py               new standalone fast player-clone train/benchmark/infer pipeline
+  build_clone_notebook.py     embeds that pipeline into the self-contained Colab notebook
   download_games.py            1  chess.com public API -> data/raw/games.jsonl
   prepare_dataset.py           2  filter, split by game (held-out = newest), encode positions
   finetune.py                  3  fine-tune Maia-2 (cuda | xla/TPU | mps | cpu)
@@ -59,18 +61,47 @@ scripts/                       Python pipeline (runs anywhere; auto-uses GPU / T
   export_onnx.py               5  ONNX + int8 quantisation + self-test -> public/model/
   common.py / model_utils.py   NumPy port of Maia-2's encoding, device helpers
   test_encoding.py             asserts our encoder == official maia2 (3,388 positions)
-notebooks/train_colab.ipynb    one-click Colab workflow for all of the above
+notebooks/maia2_player_clone_colab.ipynb  new self-contained fast Colab workflow
+notebooks/train_colab.ipynb    legacy one-click Colab workflow for the original pipeline
 src/                           React + Tailwind web app (Play / Evaluate / Train tabs)
 public/model/                  model.onnx + meta.json   (produced by export_onnx.py)
 public/data/                   heldout.json (games for the Evaluate tab), eval_report.json
 public/ort, public/engine      onnxruntime-web wasm and Stockfish 19 lite wasm
-tests/                         encoder parity + end-to-end model self-test
+tests/                         encoder parity, model self-test, and clone-pipeline unit tests
 .github/workflows/deploy.yml   builds and publishes to GitHub Pages
 ```
 
+## Fast, self-contained Google Colab clone (new)
+
+[**Open the new Maia-2 player-clone notebook in Colab**](https://colab.research.google.com/github/Evo690/cherss/blob/main/notebooks/maia2_player_clone_colab.ipynb)
+
+This notebook is self-contained: it needs **no repository URL, upload, or placeholder username**. Choose a T4 GPU, enter a chess.com username, adjust the game limit and categories, and run all cells.
+
+Adjustable settings include:
+
+- newest game limit and optional per-category cap;
+- bullet / blitz / rapid / daily selection, rated/casual games, date range, player colour, and minimum opponent rating;
+- held-out and validation split sizes, clock and opening filters, and maximum training positions;
+- epochs, batch size, gradient accumulation, learning rate, frozen layers, precision, and Maia-2 base model;
+- optional Stockfish move-quality check and portable ONNX/int8 export.
+
+The pipeline downloads only the monthly archives it needs, stops at the configured game limit, and pre-encodes the target player's moves once instead of re-encoding every epoch. It splits by whole game, keeps the newest games untouched, compares stock Maia-2 with the fine-tuned model on the same unseen positions, and writes `benchmark.md` / `benchmark.json` with top-1/3/5 accuracy, perplexity, phase breakdowns, and whole-game bootstrap intervals.
+
+The downloaded ZIP contains `player_clone.pt`, the benchmark and model card, held-out PGNs, training history, exact configuration, standalone prediction/benchmark code, and (by default) `web_model/model.onnx` + `meta.json` compatible with this repository's browser app. The notebook also shows an example move prediction and can save artifacts to Google Drive.
+
+To run the same standalone pipeline locally, install `requirements.txt` and `pip install maia2==0.11.0 --no-deps --ignore-requires-python`. Edit `notebooks/maia2_clone_config.example.json` (or save the configuration cell from Colab) and run:
+
+```bash
+python scripts/maia2_clone.py all --config notebooks/maia2_clone_config.example.json
+python scripts/maia2_clone.py predict --checkpoint player_clone.pt --fen start --time-class blitz --opponent-elo 1200
+python scripts/maia2_clone.py benchmark --checkpoint player_clone.pt --heldout heldout_positions.npz
+```
+
+Rebuild the self-contained notebook after changing the pipeline with `python scripts/build_clone_notebook.py`. The older `notebooks/train_colab.ipynb` and scripts below remain available for the original web-app workflow.
+
 ## Train it yourself
 
-### Option A: Google Colab (recommended)
+### Legacy pipeline: Google Colab
 1. Push this repo to GitHub.
 2. Open `notebooks/train_colab.ipynb` in Colab (the **Train** tab of the site has the button).
 3. Runtime → **T4 GPU** (or TPU; CPU also works with a lighter recipe, auto-selected). Run all cells.

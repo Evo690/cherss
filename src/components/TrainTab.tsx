@@ -6,7 +6,7 @@ function colabUrl() {
   const m = host.match(/^(.+)\.github\.io$/);
   const repo = location.pathname.split("/").filter(Boolean)[0];
   const slug = m && repo ? `${m[1]}/${repo}` : "YOUR_GITHUB_USER/YOUR_REPO";
-  return { slug, url: `https://colab.research.google.com/github/${slug}/blob/main/notebooks/train_colab.ipynb` };
+  return { slug, url: `https://colab.research.google.com/github/${slug}/blob/main/notebooks/maia2_player_clone_colab.ipynb` };
 }
 
 export default function TrainTab({ eng }: { eng: Engines }) {
@@ -61,15 +61,15 @@ git add public && git commit -m "trained model" && git push`}</Code>
       </div>
 
       <div className="grid content-start gap-6">
-        <Card title="Train in Google Colab (free GPU / TPU / CPU)">
+        <Card title="Fast player-clone training in Google Colab">
           <p className="mb-3 text-sm text-parch-300">
-            The notebook runs all five steps, detects the hardware automatically and gives you a zip with the trained model. A free T4 GPU fine-tunes on the full ~85k moves in a few minutes.
+            The new self-contained notebook needs no repository upload. Enter a chess.com username, choose game limits and time classes, and it downloads only the needed games, fine-tunes Maia-2 on a T4 GPU, benchmarks unseen games, and gives you a ZIP with the model and reports.
           </p>
           <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-crimson-500 px-4 py-2 text-sm font-semibold text-white hover:bg-crimson-400">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.9 6.6a5.4 5.4 0 0 0-3.9 1.7 5.4 5.4 0 0 0 0 7.4 5.4 5.4 0 0 0 7.5.3l-1.7-1.7a3 3 0 1 1 0-4.3l1.7-1.7a5.3 5.3 0 0 0-3.6-1.7zM7.1 6.6a5.4 5.4 0 0 0-3.6 1.7 5.4 5.4 0 0 0 0 7.4 5.4 5.4 0 0 0 7.5 0L9.300 14a3 3 0 1 1 0-4.300z" /></svg>
             Open notebook in Colab
           </a>
-          <div className="mt-1 text-xs text-parch-500">{slug.includes("YOUR_") ? "Replace YOUR_GITHUB_USER/YOUR_REPO after you push this repo." : `repo: ${slug}`}</div>
+          <div className="mt-1 text-xs text-parch-500">{slug.includes("YOUR_") ? "Push this repo first to enable the direct Colab link." : `self-contained notebook · repo: ${slug}`}</div>
           <table className="mt-4 w-full text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wider text-parch-500">
               <tr><th className="py-1">Runtime</th><th>~time for 4 epochs</th><th>notes</th></tr>

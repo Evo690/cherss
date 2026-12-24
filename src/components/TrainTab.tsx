@@ -69,6 +69,9 @@ git add public && git commit -m "trained model" && git push`}</Code>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.9 6.6a5.4 5.4 0 0 0-3.9 1.7 5.4 5.4 0 0 0 0 7.4 5.4 5.4 0 0 0 7.5.3l-1.7-1.7a3 3 0 1 1 0-4.3l1.7-1.7a5.3 5.3 0 0 0-3.6-1.7zM7.1 6.6a5.4 5.4 0 0 0-3.6 1.7 5.4 5.4 0 0 0 0 7.4 5.4 5.4 0 0 0 7.5 0L9.300 14a3 3 0 1 1 0-4.300z" /></svg>
             Open notebook in Colab
           </a>
+          <a href={url.replace("train_colab.ipynb", "colab_fast_clone.ipynb")} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-lg border border-parch-500/40 px-4 py-2 text-sm font-semibold text-parch-100 transition hover:border-crimson-500 hover:text-crimson-400">
+            ⚡ Or the fast one-file trainer (username + games + category)
+          </a>
           <div className="mt-1 text-xs text-parch-500">{slug.includes("YOUR_") ? "Replace YOUR_GITHUB_USER/YOUR_REPO after you push this repo." : `repo: ${slug}`}</div>
           <table className="mt-4 w-full text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wider text-parch-500">

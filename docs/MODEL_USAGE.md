@@ -62,7 +62,17 @@ It needs internet the first time only to fetch the ONNX Runtime Web library
 from a CDN (pinned to the same version the main site uses); your model file
 itself never leaves your machine.
 
-## 3. Use it in Python (PyTorch, `best.pt`)
+## 3. Read a board and list its moves (Tampermonkey, no auto-move)
+
+[`tampermonkey/maia-clone-assistant.user.js`](../tampermonkey/maia-clone-assistant.user.js)
+loads the ONNX clone in your browser on localhost/file pages and the
+Chess.com **analysis** board, reads the current position (panel demo board,
+pasted FEN, or a best-effort page read), and **spits out the clone's top 5
+moves** with probabilities. It never plays or clicks a move for you and
+does not run on live-game pages. See [docs/TAMPERMONKEY.md](TAMPERMONKEY.md)
+for install steps and limits.
+
+## 4. Use it in Python (PyTorch, `best.pt`)
 
 With this repo checked out (`pip install maia2 --no-deps --ignore-requires-python`,
 plus `requirements.txt`):
@@ -113,7 +123,7 @@ Without this repo, `colab_fast_train.py` exposes the same helpers
 (`ensure_vocab()`, `build_maia2()`, `encode_position()`) and can rebuild the
 network to load `best.pt`'s `model_state_dict` into.
 
-## 4. Use it anywhere ONNX runs (C++, Rust, JS, mobile…)
+## 5. Use it anywhere ONNX runs (C++, Rust, JS, mobile…)
 
 The exported `model.onnx` is a plain ONNX graph — no PyTorch needed.
 

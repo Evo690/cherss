@@ -67,6 +67,8 @@ src/                           React + Tailwind web app (Play / Evaluate / Train
 public/model/                  model.onnx + meta.json   (produced by export_onnx.py)
 model-speed-check.html         single-file page (repo top directory): choose a model.onnx and benchmark how fast your PC runs it in the browser
 docs/MODEL_USAGE.md            how to use the trained model (website / Python / any ONNX runtime)
+tampermonkey/maia-clone-assistant.user.js  Tampermonkey panel: load the model, read a board/FEN, list the clone's top moves (no auto-move)
+docs/TAMPERMONKEY.md           install + use for the Tampermonkey board reader
 public/data/                   heldout.json (games for the Evaluate tab), eval_report.json
 public/ort, public/engine      onnxruntime-web wasm and Stockfish 19 lite wasm
 tests/                         encoder parity + end-to-end model self-test + test_colab_fast_train.py
@@ -133,7 +135,9 @@ Fine-tuning knobs: `--freeze none|trunk|heads` (less overfitting on small data),
 See **[docs/MODEL_USAGE.md](docs/MODEL_USAGE.md)** for all paths: dropping `model.onnx`+`meta.json` into
 `public/model/` for this site (or loading them from disk in the UI), loading `best.pt` in Python,
 and calling the ONNX graph from any runtime (inputs/outputs, Elo buckets, temperature sampling).
-To check how fast a given PC/browser runs a clone **before** deploying it, open
+The Tampermonkey script in `tampermonkey/` (see [docs/TAMPERMONKEY.md](docs/TAMPERMONKEY.md))
+loads the model on localhost/analysis pages, reads a board position, and lists the clone's top
+moves — read-only, it never plays a move for you. To check how fast a given PC/browser runs a clone **before** deploying it, open
 **`model-speed-check.html`** (top directory of this repo — download/open the single file; copy it into
 `public/` if you also want it deployed on the website), choose your
 `model.onnx`, and run the speed test — batch-1 latency, batch-8/32 throughput, WASM threads, self-test.
